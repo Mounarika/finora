@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finora | Payment Safety</title>
+  <meta
+    name="description"
+    content="Review UPI payment risk with Finora and invite a trusted family member when a payment needs extra attention."
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Finora</strong>
+          <span>UPI payment safety</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#simulator">How it works</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" id="roleAccessLink" class="btn btn-outline btn-sm">Sign in</a>
+        <a href="index.html?demo=both#simulator" class="btn btn-primary btn-sm">Open demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Safer UPI payments, <em>together.</em></h1>
+          <p class="hero-lead">
+            Review payment details before you pay. Bring in a trusted family member when a payment needs extra attention.
+          </p>
+          <div class="hero-ctas">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="index.html?demo=both#simulator" class="btn btn-outline">Explore demo</a>
+          </div>
+          <div class="trust-pills">
+            <span class="pill">Your UPI PIN stays private</span>
+            <span class="pill">Family approval for high-risk payments</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Payment safety demo</span>
+          <h2 id="simulatorTitle">Check a payment</h2>
+          <p id="simulatorDescription">Review payment risk before continuing to your UPI app.</p>
+        </div>
+
+        <div class="sim-toolbar">
+          <div class="preset-group" id="presetGroup" aria-label="Payment examples"></div>
+          <div class="sim-controls-right">
+            <div class="lang-switch" role="group" aria-label="Language switch">
+              <button type="button" class="lang-btn active" data-lang="en">English</button>
+              <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+              <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+            <button type="button" id="simElderToggle" class="toggle-chip">
+              <span>A+</span> Elder Large-Text
+            </button>
+          </div>
+        </div>
+
+        <div class="dual-phones">
+          <!-- Left Phone: User App -->
+          <div class="phone-frame" id="userDashboard">
+            <div class="phone-screen" id="userPhoneScreen">
+              <div class="phone-status">
+                <span>Finora User • Demo</span>
+                <span id="userStatusRight">Demo mode</span>
+              </div>
+              <div class="phone-app-header">
+                <h3 id="userAppTitle">Finora Check</h3>
+                <div style="display:flex;gap:0.4rem;align-items:center;">
+                  <button type="button" id="voiceReadBtn" class="btn btn-outline btn-sm">Read Aloud</button>
+                  <span class="phone-badge" id="elderBadge" style="display:none;">Elder Mode</span>
+                </div>
+              </div>
+              <div class="phone-tabs">
+                <button type="button" class="phone-tab active" data-utab="pay" id="tabPayLabel">Check Pay</button>
+                <button type="button" class="phone-tab" data-utab="trusted" id="tabTrustedLabel">Trusted</button>
+                <button type="button" class="phone-tab" data-utab="history" id="tabHistoryLabel">History</button>
+                <button type="button" class="phone-tab" data-utab="learn" id="tabLearnLabel">Alerts</button>
+              </div>
+
+              <!-- Tab: Pay Check -->
+              <div class="phone-body" id="userTabPay">
+                <div class="sim-box">
+                  <div class="qr-row">
+                    <span class="field-label" id="lblScanSample">Example QR codes:</span>
+                    <div id="sampleQrButtons" style="display:flex;flex-wrap:wrap;gap:0.35rem;"></div>
+                  </div>
+                  <div class="field-group" style="margin-top:0.55rem;">
+                    <label class="field-label" for="upiUriInput" id="lblPasteUpi">Or paste upi:// payment link</label>
+                    <div class="uri-bar">
+                      <input id="upiUriInput" class="input mono" type="text" placeholder="upi://pay?pa=name@bank&pn=Name&am=500" />
+                      <button type="button" id="parseUriBtn" class="btn btn-navy btn-sm">Parse Link</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="upiIdInput" id="lblUpiId">Payee UPI ID</label>
+                    <input id="upiIdInput" class="input mono" type="text" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="payeeNameInput" id="lblPayeeName">Payee Display Name</label>
+                    <input id="payeeNameInput" class="input" type="text" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="amountInput" id="lblAmount">Amount (INR)</label>
+                    <input id="amountInput" class="input" type="number" min="1" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="noteInput" id="lblNote">Payment Note</label>
+                    <input id="noteInput" class="input" type="text" />
+                  </div>
+                </div>
+
+                <!-- Live Parsing Badges -->
+                <div class="parse-pill-row" id="liveParsePills"></div>
+
+                <!-- Context & Screening -->
+                <div class="sim-box">
+                  <div class="sim-box-title" id="lblContextTitle">Live Risk Signals (Simulated Device Context)</div>
+                  <label class="check-row">
+                    <span id="lblCallActive">Phone call in progress (phone-state only)</span>
+                    <input type="checkbox" id="chkCallActive" />
+                  </label>
+                  <label class="check-row">
+                    <span id="lblUnusualTime">Late night / unusual hour</span>
+                    <input type="checkbox" id="chkUnusualTime" />
+                  </label>
+                  <label class="check-row">
+                    <span id="lblCommunityHit">Match in community report list</span>
+                    <input type="checkbox" id="chkCommunityHit" />
+                  </label>
+                </div>
+
+                <div class="sim-box">
+                  <div class="sim-box-title" id="lblScreeningTitle">Quick Safety Check</div>
+                  <div class="qa-row">
+                    <span id="lblQ1">Is someone on the phone asking you to send money?</span>
+                    <div class="yn-group" data-q="q1">
+                      <button type="button" class="yn-btn" data-val="yes">Yes</button>
+                      <button type="button" class="yn-btn" data-val="no">No</button>
+                    </div>
+                  </div>
+                  <div class="qa-row">
+                    <span id="lblQ2">Were you promised a refund, prize, or reward?</span>
+                    <div class="yn-group" data-q="q2">
+                      <button type="button" class="yn-btn" data-val="yes">Yes</button>
+                      <button type="button" class="yn-btn" data-val="no">No</button>
+                    </div>
+                  </div>
+                  <div class="qa-row">
+                    <span id="lblQ3">Do you personally know this person or shop?</span>
+                    <div class="yn-group" data-q="q3">
+                      <button type="button" class="yn-btn" data-val="yes">Yes</button>
+                      <button type="button" class="yn-btn" data-val="no">No</button>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" id="runRiskCheckBtn" class="btn btn-primary" style="width:100%;">
+                  Check Payment Safety
+                </button>
+
+                <!-- Dynamic Decision Screen -->
+                <div id="decisionContainer"></div>
+              </div>
+
+              <!-- Tab: Trusted Payees -->
+              <div class="phone-body" id="userTabTrusted" style="display:none;">
+                <div class="sim-box">
+                  <div class="sim-box-title">Trusted payees</div>
+                  <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.5rem;">Trusted recipients skip extra payment warnings.</p>
+                  <div id="trustedListContainer"></div>
+                </div>
+                <div class="sim-box">
+                  <div class="sim-box-title">Add a trusted payee</div>
+                  <div class="field-grid">
+                    <input id="newTrustedId" class="input mono" type="text" placeholder="friend@okaxis" />
+                    <input id="newTrustedName" class="input" type="text" placeholder="Display Name" />
+                  </div>
+                  <div class="field-grid" style="margin-top:0.5rem;">
+                    <input id="newTrustedLimit" class="input" type="number" value="10000" placeholder="Limit ₹" />
+                    <button type="button" id="addTrustedBtn" class="btn btn-primary btn-sm">Add Payee</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: History -->
+              <div class="phone-body" id="userTabHistory" style="display:none;">
+                <div class="sim-box">
+                  <div class="sim-box-title">Risk Check History (No PIN, No Bank Details)</div>
+                  <div id="historyListContainer"></div>
+                </div>
+              </div>
+
+              <!-- Tab: Education & Scam Alerts -->
+              <div class="phone-body" id="userTabLearn" style="display:none;">
+                <div id="educationCardsContainer" style="display:flex;flex-direction:column;gap:0.7rem;"></div>
+                <div class="sim-box">
+                  <div class="sim-box-title">Community Reported Hashes</div>
+                  <p style="font-size:0.78rem;color:var(--muted);margin:0 0 0.5rem;">
+                    Stored only as salted hashes; labelled "reported by users" (never "scammer") with an appeal review queue.
+                  </p>
+                  <div id="communityHashList" class="mono" style="font-size:0.74rem;color:var(--navy);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Phone: Guardian App -->
+          <div class="phone-frame" id="guardianDashboard">
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span>Finora Guardian • Demo</span>
+                <span>Sample user</span>
+              </div>
+              <div class="phone-app-header">
+                <h3>Family Guardian Dashboard</h3>
+                <span class="phone-badge">Backup guardian</span>
+              </div>
+              <div class="phone-body">
+                <div class="guardian-user-banner">
+                  <div>
+                    <strong>Demo user profile</strong>
+                    <small>Guardian approval demo</small>
+                  </div>
+                  <span class="phone-badge" style="background:rgba(255,255,255,0.16);color:#fff;">Demo only</span>
+                </div>
+
+                <div id="guardianPendingSlot">
+                  <div class="guardian-card">
+                    <div class="sim-box-title">Pending High-Risk Requests</div>
+                    <p style="margin:0;font-size:0.86rem;color:var(--muted);">
+                      No pending requests. High-risk payments appear here for review.
+                    </p>
+                    <p style="margin:0.55rem 0 0;font-size:0.8rem;color:var(--primary);font-weight:600;">
+                      Sample requests are for demonstration only.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="guardian-card">
+                  <div class="sim-box-title">Approval history</div>
+                  <div id="guardianLogContainer">
+                    <div class="log-item">
+                      <div>
+                        <strong>Waiting for a request</strong>
+                        <div style="color:var(--muted);">High-risk payment requests appear here.</div>
+                      </div>
+                      <span class="mini-pill">Demo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="guardian-card">
+                  <div class="sim-box-title">Privacy</div>
+                  <p style="margin:0;font-size:0.82rem;color:var(--muted);">Finora never handles your money or UPI PIN.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Finora</strong>
+      </div>
+      <div>
+        <div>Payment safety for you and your family.</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/riskEngine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

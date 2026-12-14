@@ -1,0 +1,4 @@
+.env
+.finora-auth-store.json
+.finora-user-store/
+.payguard-data.json

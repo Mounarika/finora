@@ -1,0 +1,11 @@
+{
+  "name": "finora-web",
+  "version": "1.0.0",
+  "description": "Finora: Pre-Payment Risk Check with Family Approval — Interactive Website & Dual-Phone Prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "check": "node -c js/i18n.js && node -c js/data.js && node -c js/riskEngine.js && node -c js/login.js && node -c js/app.js && node -c server.js"
+  },
+  "private": true
+}
